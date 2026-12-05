@@ -1,0 +1,9 @@
+extends:
+- reader.yaml
+name: olmo3_7b_instruct
+method_options:
+  model_name_or_path: allenai/Olmo-3-7B-Instruct
+  layer:
+    ur: 14
+    r: 14
+  batch_size: 128

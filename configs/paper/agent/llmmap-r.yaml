@@ -1,0 +1,5 @@
+extends:
+- ../../datasets/agent.yaml
+- ../../tasks/closed-set.yaml
+- ../../methods/llmmap.yaml
+input_form: r

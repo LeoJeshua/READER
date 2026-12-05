@@ -1,0 +1,10 @@
+extends:
+- ../../datasets/bench-a.yaml
+- ../../tasks/relationship.yaml
+- ../../methods/dna-mpnet.yaml
+method: dna_static
+input_form: r
+method_options:
+  n_components: 128
+  seed: 42
+device: cuda

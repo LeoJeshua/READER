@@ -1,0 +1,6 @@
+extends:
+- ../../datasets/bench-a.yaml
+- ../../tasks/relationship.yaml
+- ../../methods/reader-qwen35-9b.yaml
+input_form: ur
+device: cuda

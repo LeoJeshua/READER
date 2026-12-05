@@ -1,0 +1,9 @@
+extends:
+- reader.yaml
+name: gemma4_12b
+method_options:
+  model_name_or_path: google/gemma-4-12b-it
+  layer:
+    ur: 5
+    r: 5
+  batch_size: 64

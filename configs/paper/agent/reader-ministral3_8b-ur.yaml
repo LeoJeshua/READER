@@ -1,0 +1,5 @@
+extends:
+- ../../datasets/agent.yaml
+- ../../tasks/closed-set.yaml
+- ../../methods/reader-ministral3_8b.yaml
+input_form: ur

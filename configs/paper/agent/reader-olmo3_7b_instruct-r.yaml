@@ -1,0 +1,5 @@
+extends:
+- ../../datasets/agent.yaml
+- ../../tasks/closed-set.yaml
+- ../../methods/reader-olmo3_7b_instruct.yaml
+input_form: r

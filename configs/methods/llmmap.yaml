@@ -1,0 +1,12 @@
+name: e5_large_instruct
+method: llmmap
+method_options:
+  model_name_or_path: intfloat/multilingual-e5-large-instruct
+  batch_size: 256
+  max_length: 512
+  max_response_chars: 650
+evaluation:
+  epochs: 6
+  learning_rate: 0.0001
+  batch_size: 64
+  train_seed: 4242

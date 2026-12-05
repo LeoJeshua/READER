@@ -1,0 +1,23 @@
+schema_version: 1
+task:
+  type: closed_set_multiclass
+  mode: dynamic
+evaluation:
+  # train_test: fit on the train split, report on the test split (default).
+  # cross_validation: the five prompt-grouped folds reported in the paper.
+  split: train_test
+  n_splits: 5
+  split_seed: 42
+  budgets:
+  - 1
+  - 5
+  - 10
+  - 20
+  - 50
+  - 100
+  grouping_seeds:
+  - 42
+  - 43
+  - 44
+device: cuda
+output_root: private/outputs

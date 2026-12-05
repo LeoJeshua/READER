@@ -1,0 +1,7 @@
+method: reader
+method_options:
+  max_length: 1024
+  dtype: bfloat16
+  attention: auto
+  early_exit: true
+  component: dc-ac

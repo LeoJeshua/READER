@@ -1,0 +1,12 @@
+schema_version: 1
+benchmark: mmlu_pro
+data_dir: data/mmlu_pro
+output_dir: private/outputs/benchmarks/mmlu_pro/run
+assigned_subjects: all
+max_tokens: 4000
+concurrency: 16
+timeout: 3600
+max_retries: 2
+retry_delay: 2
+use_env_proxy: false
+disable_thinking: false

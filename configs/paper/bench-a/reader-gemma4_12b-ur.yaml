@@ -1,0 +1,6 @@
+extends:
+- ../../datasets/bench-a.yaml
+- ../../tasks/relationship.yaml
+- ../../methods/reader-gemma4_12b.yaml
+input_form: ur
+device: cuda

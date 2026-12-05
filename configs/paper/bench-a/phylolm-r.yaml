@@ -1,0 +1,6 @@
+extends:
+- ../../datasets/bench-a.yaml
+- ../../tasks/relationship.yaml
+name: phylolm
+method: phylolm
+input_form: r

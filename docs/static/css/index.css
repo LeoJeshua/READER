@@ -1,0 +1,506 @@
+/* Style sheet of the Nerfies project page (CC BY-SA 4.0), with the rules for
+   its videos removed and a few added for figures, tables, the menu of datasets, tabs and the
+   Atlas.
+   The two typefaces are the ones Nerfies uses, served from this site. */
+
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(../fonts/google-sans-latin.woff2) format('woff2');
+}
+
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(../fonts/noto-sans-latin.woff2) format('woff2');
+}
+
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/noto-sans-latin-italic.woff2) format('woff2');
+}
+
+body {
+  font-family: 'Noto Sans', sans-serif;
+}
+
+/* --- Nerfies ------------------------------------------------------------- */
+
+.footer .icon-link {
+  font-size: 25px;
+  color: #000;
+}
+
+.link-block a {
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+.teaser .hero-body {
+  padding-top: 0;
+  padding-bottom: 3rem;
+}
+
+.teaser {
+  font-family: 'Google Sans', sans-serif;
+}
+
+.publication-title {
+  font-family: 'Google Sans', sans-serif;
+}
+
+.publication-authors {
+  font-family: 'Google Sans', sans-serif;
+}
+
+.publication-venue {
+  color: #555;
+  width: fit-content;
+  font-weight: bold;
+}
+
+.publication-authors a {
+  color: hsl(204, 86%, 53%) !important;
+}
+
+.publication-authors a:hover {
+  text-decoration: underline;
+}
+
+.author-block {
+  display: inline-block;
+}
+
+/* --- Authors ------------------------------------------------------------- */
+
+/* Names, marks and affiliations under the title. A name or an affiliation is
+   never divided between two lines, and the lines come out of similar length.
+   The raised numbers do not push the lines apart. */
+.publication-authors {
+  text-wrap: balance;
+}
+
+.publication-authors sup {
+  line-height: 0;
+}
+
+.publication-marks {
+  margin: 0.1rem 0 0.4rem;
+  color: #7a7a7a;
+}
+
+.publication-affiliations .author-block {
+  margin: 0 0.5em;
+}
+
+/* --- Icons --------------------------------------------------------------- */
+
+.icon-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.icon svg,
+.icon-link svg {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+
+.footer .icon-link {
+  display: inline-block;
+  margin: 0 0.35rem;
+  line-height: 1;
+}
+
+/* --- Additions ----------------------------------------------------------- */
+
+/* A page of four to five screens: less air between its parts than Bulma
+   gives. */
+.section {
+  padding-top: 2.25rem;
+  padding-bottom: 2.25rem;
+}
+
+.footer {
+  padding-bottom: 3rem;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* The hidden attribute must win over Bulma's display rules. */
+[hidden] {
+  display: none !important;
+}
+
+/* Lines of similar length instead of a last line with a single word. */
+.teaser .subtitle {
+  margin-top: 1.5rem;
+  text-wrap: balance;
+}
+
+/* A figure or table of the paper with its caption, typeset from the paper's
+   sources on a measure of 504 pt, so that at the width of the column its type
+   has about the size of the running text. Each carries 4 pt of margin on
+   every side; at the sides it hangs outside the column, which puts the rules
+   and captions on the edges of the running text. */
+.paper-crop {
+  margin: 1.75rem -0.7937% 2rem;
+}
+
+.teaser img,
+.paper-crop img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* --- Link menu ----------------------------------------------------------- */
+
+/* One of the buttons under the title opens a list of links below itself. The
+   list is centred on the button and no wider than the button plus the space
+   the column leaves at its sides, so it stays on a phone's screen wherever the
+   row of buttons breaks. */
+.link-menu {
+  display: inline-block;
+  position: relative;
+  vertical-align: top;
+}
+
+/* The parts of a details element do not inherit Bulma's box model. */
+.link-menu summary,
+.link-menu .dropdown-content {
+  box-sizing: border-box;
+}
+
+.link-menu summary {
+  display: block;
+  margin: 5px 0;
+  border-radius: 290486px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.link-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.link-menu summary:focus {
+  outline: none;
+}
+
+.link-menu summary:focus-visible .button {
+  box-shadow: 0 0 0 0.125em rgba(54, 54, 54, 0.25);
+}
+
+.link-menu[open] summary .button {
+  background-color: #292929;
+}
+
+/* The arrow of Bulma's own menus. */
+.link-menu-caret {
+  width: 0.5em;
+  height: 0.5em;
+  margin: -0.25em 0 0 0.6em;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  border-radius: 1px;
+  transform: rotate(-45deg);
+  transition: transform 0.16s ease-out;
+}
+
+.link-menu[open] .link-menu-caret {
+  margin-top: 0.25em;
+  transform: rotate(135deg);
+}
+
+.link-menu .dropdown-content {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 1px);
+  left: 50%;
+  min-width: 11.5rem;
+  border-radius: 8px;
+  text-align: left;
+  transform: translateX(-50%);
+  animation: link-menu-in 0.16s ease-out;
+}
+
+.link-menu a.dropdown-item {
+  padding-right: 1.25rem;
+  padding-left: 1.25rem;
+}
+
+.link-menu a.dropdown-item:focus-visible {
+  outline: 2px solid #3273dc;
+  outline-offset: -2px;
+}
+
+@keyframes link-menu-in {
+  from { opacity: 0; transform: translate(-50%, -4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link-menu .dropdown-content {
+    animation: none;
+  }
+
+  .link-menu-caret {
+    transition: none;
+  }
+}
+
+/* --- Switch -------------------------------------------------------------- */
+
+/* A row of tabs above panels of which one shows at a time. The script turns
+   it on; without it the panels follow one another under their own titles. */
+.switch-tabs {
+  display: flex;
+  gap: 2.25rem;
+  margin-bottom: 1.5rem;
+  box-shadow: inset 0 -1px 0 #dbdbdb;
+  font-family: 'Google Sans', sans-serif;
+}
+
+.switch-tabs [role="tab"] {
+  flex: none;
+  padding: 0.4rem 0 0.55rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: #7a7a7a;
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.switch-tabs [role="tab"]:hover {
+  color: #363636;
+}
+
+.switch-tabs [role="tab"][aria-selected="true"] {
+  border-bottom-color: #363636;
+  color: #363636;
+}
+
+.switch-tabs [role="tab"]:focus-visible {
+  outline: 2px solid #3273dc;
+  outline-offset: -2px;
+}
+
+/* The tabs carry the titles. */
+.switch.is-on .switch-title {
+  display: none;
+}
+
+.switch-panel + .switch-panel .switch-title {
+  margin-top: 2.5rem;
+}
+
+/* The panel comes in from the side its tab is on. */
+.switch.is-on .switch-panel {
+  animation: switch-in 0.24s ease-out;
+}
+
+.switch.is-on .switch-panel[data-from="left"] {
+  animation-name: switch-in-left;
+}
+
+@keyframes switch-in {
+  from { opacity: 0; transform: translateX(18px); }
+}
+
+@keyframes switch-in-left {
+  from { opacity: 0; transform: translateX(-18px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch.is-on .switch-panel {
+    animation: none;
+  }
+}
+
+/* --- Text ---------------------------------------------------------------- */
+
+/* Text beside text: lines of about sixty characters instead of one hundred
+   and forty. Words may be divided so that the justified lines stay even. */
+.stages .title.is-5 {
+  margin-bottom: 0.6rem;
+}
+
+.stages .content,
+.result-text {
+  hyphens: auto;
+}
+
+.stages {
+  margin-bottom: 0;
+}
+
+/* Two paragraphs, one in each column. */
+.result-text {
+  columns: 2;
+  column-gap: 3rem;
+}
+
+.result-text p {
+  margin-bottom: 0;
+  break-inside: avoid;
+}
+
+/* No last line with a single word. */
+.page-note {
+  font-size: 0.9rem;
+  color: #7a7a7a;
+  text-wrap: pretty;
+}
+
+/* --- Atlas --------------------------------------------------------------- */
+
+.atlas-frame {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid #bbb;
+  border-radius: 10px;
+  background: #f5f6f4;
+}
+
+.atlas-frame img,
+.atlas-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.atlas-frame img {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.atlas-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.atlas-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+/* --- BibTeX -------------------------------------------------------------- */
+
+.bibtex-block {
+  position: relative;
+}
+
+.bibtex-block pre {
+  padding-right: 5.5rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.copy-button {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+}
+
+/* --- Small screens ------------------------------------------------------- */
+
+/* Smaller tabs below the full width of the column. */
+@media screen and (max-width: 1023px) {
+  .switch-tabs {
+    gap: 1.5rem;
+  }
+
+  .switch-tabs [role="tab"] {
+    font-size: 1.05rem;
+  }
+}
+
+/* On a phone nothing scrolls sideways. Figures and tables shrink with the
+   column, and the tabs share the width of their row, with titles that run
+   over two or three lines. */
+@media screen and (max-width: 768px) {
+  .switch-tabs {
+    gap: 0.75rem;
+  }
+
+  .switch-tabs [role="tab"] {
+    flex: 1 1 0;
+    min-width: 0;
+    font-size: 0.95rem;
+    line-height: 1.25;
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+  .content.has-text-justified {
+    text-align: left !important;
+  }
+
+  /* One column of text with a ragged edge: no words divided. */
+  .result-text {
+    columns: auto;
+  }
+
+  .stages .content,
+  .result-text {
+    hyphens: manual;
+  }
+
+  .result-text p + p {
+    margin-top: 0.75em;
+  }
+
+  /* A 3D scene needs height more than width on a phone. */
+  .atlas-frame {
+    aspect-ratio: auto;
+    height: 72vh;
+    min-height: 420px;
+  }
+
+  .atlas-actions {
+    justify-content: center;
+  }
+}
+
+/* A narrow phone. The longest word of the title is kept in one piece, so the
+   title shrinks until it fits; the tabs are set smaller for the same reason. */
+@media screen and (max-width: 385px) {
+  .publication-title.is-1 {
+    font-size: 11.8vw;
+  }
+
+  .switch-tabs {
+    gap: 0.5rem;
+  }
+
+  .switch-tabs [role="tab"] {
+    font-size: 0.875rem;
+  }
+}

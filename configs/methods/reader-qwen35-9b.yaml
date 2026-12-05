@@ -1,0 +1,9 @@
+extends:
+- reader.yaml
+name: qwen35_9b
+method_options:
+  model_name_or_path: Qwen/Qwen3.5-9B
+  layer:
+    ur: 19
+    r: 18
+  batch_size: 4

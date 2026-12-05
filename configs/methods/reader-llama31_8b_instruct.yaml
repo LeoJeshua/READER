@@ -1,0 +1,9 @@
+extends:
+- reader.yaml
+name: llama31_8b_instruct
+method_options:
+  model_name_or_path: meta-llama/Llama-3.1-8B-Instruct
+  layer:
+    ur: 13
+    r: 2
+  batch_size: 128

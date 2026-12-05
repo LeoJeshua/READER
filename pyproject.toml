@@ -1,0 +1,57 @@
+[project]
+name = "llm-api-provenance"
+version = "1.1.0"
+description = "Black-box LLM provenance from API responses"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+  {name = "Jiaxu Liu"},
+  {name = "Sunnan Mu"},
+  {name = "Dong Huang"},
+  {name = "Liuyin Wang"},
+  {name = "Jing Shao"},
+  {name = "Jie Zhang"},
+]
+dependencies = [
+  "accelerate>=1.0",
+  "huggingface_hub>=0.25",
+  "numpy>=1.26",
+  "pyarrow>=15.0",
+  "PyYAML>=6.0",
+  "scikit-learn>=1.4",
+  "scipy>=1.11",
+  "torch>=2.4",
+  "transformers>=5.0",
+]
+
+[project.optional-dependencies]
+benchmarks = ["httpx>=0.27", "openai>=2.0"]
+encoders = ["sentence-transformers>=3.0"]
+plots = ["matplotlib>=3.8", "pandas>=2.1", "seaborn>=0.13"]
+dev = ["pytest>=8.0", "ruff>=0.9"]
+
+[project.scripts]
+provenance = "llm_api_provenance.framework.cli:main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "benchmarks"]
+# The tests import the release validator from tools/.
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+# The project page is a static site with its own helper script.
+extend-exclude = ["docs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

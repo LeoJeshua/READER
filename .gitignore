@@ -1,0 +1,35 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+build/
+dist/
+outputs/
+artifacts/
+*.npy
+*.npz
+*.pt
+*.pth
+*.safetensors
+*.log
+.env
+configs/local.yaml
+
+# Local research workspace. These paths may contain internal launchers,
+# raw responses, feature caches, and machine-specific configuration.
+/private/
+/cache/
+/benchmarks/mmlu_pro/results/
+
+# Local experiment results.
+/results/
+
+# The datasets mirrored from the Hugging Face Hub by `provenance data download`,
+# and the optional third-party MMLU-Pro files for the capability evaluator.
+/data/READER-Bench/
+/data/READER-Bench-Shift/
+/data/Bench-A-derived/
+/data/mmlu_pro/

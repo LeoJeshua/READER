@@ -1,0 +1,9 @@
+extends:
+- reader.yaml
+name: qwen3_8b
+method_options:
+  model_name_or_path: Qwen/Qwen3-8B
+  layer:
+    ur: 23
+    r: 2
+  batch_size: 4

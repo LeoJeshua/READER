@@ -1,0 +1,78 @@
+schema_version: 1
+models:
+- tag: llama31_8b_instruct
+  name: Llama-3.1-8B-Instruct
+  family: Llama
+  color: '#7f3b08'
+  depth: 32
+  hidden_size: 4096
+  roles:
+  - main
+  - full
+  config: methods/reader-llama31_8b_instruct.yaml
+- tag: gemma4_12b
+  name: Gemma-4-12B-it
+  family: Gemma
+  color: '#009e73'
+  depth: 48
+  hidden_size: 3840
+  roles:
+  - main
+  - full
+  config: methods/reader-gemma4_12b.yaml
+- tag: ministral3_8b
+  name: Ministral-3-8B-Instruct-2512
+  family: Mistral
+  color: '#6a3d9a'
+  depth: 34
+  hidden_size: 4096
+  roles:
+  - main
+  - full
+  config: methods/reader-ministral3_8b.yaml
+- tag: qwen35_9b
+  name: Qwen3.5-9B
+  family: Qwen
+  color: '#1f78b4'
+  depth: 32
+  hidden_size: 4096
+  roles:
+  - main
+  - full
+  config: methods/reader-qwen35-9b.yaml
+- tag: olmo3_7b_instruct
+  name: OLMo-3-7B-Instruct
+  family: OLMo
+  color: '#cc79a7'
+  depth: 32
+  hidden_size: 4096
+  roles:
+  - full
+  config: methods/reader-olmo3_7b_instruct.yaml
+- tag: qwen3_8b
+  name: Qwen3-8B
+  family: Qwen
+  color: '#fdae61'
+  depth: 36
+  hidden_size: 4096
+  roles:
+  - full
+  config: methods/reader-qwen3_8b.yaml
+- tag: qwen3_32b
+  name: Qwen3-32B
+  family: Qwen
+  color: '#d7301f'
+  depth: 64
+  hidden_size: 5120
+  roles:
+  - full
+  config: methods/reader-qwen3_32b.yaml
+- tag: qwen35_27b
+  name: Qwen3.5-27B
+  family: Qwen
+  color: '#74add1'
+  depth: 64
+  hidden_size: 5120
+  roles:
+  - full
+  config: methods/reader-qwen35_27b.yaml

@@ -1,0 +1,3 @@
+dataset:
+  name: bench-a-derived
+  root: data

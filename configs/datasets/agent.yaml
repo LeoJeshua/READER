@@ -1,0 +1,4 @@
+dataset:
+  name: agent
+  root: data
+  variant: 100-way

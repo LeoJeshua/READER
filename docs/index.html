@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>READER: Dynamic LLM Provenance from Query-Varying Interactions</title>
+  <meta name="description"
+        content="READER attributes query-varying LLM interactions to their source model: a frozen proxy LLM, spectral trajectory fingerprints, and Bayesian evidence accumulation.">
+  <meta property="og:title" content="READER: Dynamic LLM Provenance from Query-Varying Interactions">
+  <meta property="og:description"
+        content="Dynamic black-box LLM provenance from ordinary, query-varying interactions.">
+  <meta property="og:image" content="static/images/atlas-preview.png">
+  <meta property="og:type" content="website">
+
+  <!-- Icon of the page: the drawing, and renderings of it for browsers that do
+       not show an SVG icon. -->
+  <link rel="icon" type="image/png" sizes="48x48" href="static/images/favicon.png?v=20261207b">
+  <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg?v=20261207b">
+  <link rel="apple-touch-icon" href="static/images/apple-touch-icon.png?v=20261207b">
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css?v=20261207b">
+  <script defer src="static/js/index.js?v=20261207b"></script>
+  <!-- Visit statistics (51.la), the same code as the Atlas. A local preview is not counted. -->
+  <script>
+    if (!/^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(window.location.hostname)) {
+      const statistics = document.createElement("script");
+      statistics.async = true;
+      statistics.src = "static/js/51la.js";
+      document.head.append(statistics);
+    }
+  </script>
+</head>
+<body>
+
+<!-- Icons, inlined so that no icon font or script is needed: the arXiv glyph of
+     Academicons (https://jpswalsh.github.io/academicons/, SIL OFL 1.1) and five
+     icons of Font Awesome Free 5.15.1 (https://fontawesome.com/license/free,
+     CC BY 4.0). Both sets are the ones the Nerfies page uses. -->
+<svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true">
+  <symbol id="ai-arxiv" viewBox="0 0 448 512"><path transform="matrix(1.5499998,0,0,-1.5499998,-123.19936,553.59966)" d="m 119.65,351.996 c -5.84961,0.13477 -11.1943,-3.29883 -13.502,-8.67578 -2.19629,-5.27051 -0.61914,-8.9668 4.19727,-15.8652 7.05469,-10.3799 78.8242,-96.5625 78.8242,-96.5625 l -15.8828,-14.8633 c -13.3809,-13.3779 -13.9561,-31.333 -1.50977,-43.7754 l 18.4922,-17.6133 -51.5977,-63.377 c -4.00586,-4.26758 -6.48535,-11.7559 -4.24805,-17.1309 2.27832,-5.53613 7.69727,-9.12891 13.6836,-9.07031 3.83398,0.0957 7.43262,1.87402 9.83789,4.86133 l 61.3691,57.0566 94.5762,-90.0703 c 3.19434,-3.08398 7.44336,-4.83984 11.8828,-4.91016 1.60449,0.0039 3.19824,0.245117 4.73242,0.714844 5.7793,1.80566 10.249,6.41797 11.8711,12.252 1.2998,5.47363 -0.27637,11.2334 -4.18164,15.2832 l -83.0859,100.011996 14.8789,13.834 c 11.0957,10.0029 11.1543,27.3906 0.12695,37.4688 l -16.2949,15.6309 56.2559,66.4434 0.0742,0.0859 0.0664,0.0899 c 5.02734,6.53125 7.43164,11.5615 4.83984,17.9395 -3.13379,5.96875 -8.69727,10.29 -15.2559,11.8516 -0.67676,0.0908 -1.35938,0.13574 -2.04297,0.13671 l -0.004,-0.0117 c -4.42871,-0.27051 -8.61035,-2.13086 -11.7754,-5.24023 l -0.13086,-0.10743 -0.12304,-0.11132 -65.207,-59.127 -89.8965,86.2402 c 0,0 -5.33398,6.47754 -10.9707,6.61133 z m 178.104,-33.041 c 0.47852,-0.002 0.95703,-0.0332 1.43164,-0.0957 4.84277,-1.33301 8.95605,-4.54004 11.4316,-8.91016 1.44922,-3.5625 1.00293,-6.45703 -4.19727,-13.2148 l -56.0586,-66.2188 -26.375,25.3027 64.9551,58.9062 c 2.33887,2.41504 5.46484,3.91113 8.8125,4.2168 v 0.0137 z M 192.436,227.402 334.446,57.244 c 2.78711,-3.48926 4.5293,-6.97949 3.3418,-10.9121 -1.16113,-4.30273 -4.43457,-7.71777 -8.68555,-9.05664 -1.08105,-0.333984 -2.20508,-0.503906 -3.33594,-0.505859 -3.20801,0.07617 -6.26953,1.35645 -8.57617,3.58789 l -142.033,135.284999 c -11.1719,11.1719 -9.48242,26.0195 1.39258,36.8945 z"/></symbol>
+  <symbol id="fa-github" viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></symbol>
+  <symbol id="fa-database" viewBox="0 0 448 512"><path d="M448 73.143v45.714C448 159.143 347.667 192 224 192S0 159.143 0 118.857V73.143C0 32.857 100.333 0 224 0s224 32.857 224 73.143zM448 176v102.857C448 319.143 347.667 352 224 352S0 319.143 0 278.857V176c48.125 33.143 136.208 48.572 224 48.572S399.874 209.143 448 176zm0 160v102.857C448 479.143 347.667 512 224 512S0 479.143 0 438.857V336c48.125 33.143 136.208 48.572 224 48.572S399.874 369.143 448 336z"/></symbol>
+  <symbol id="fa-globe" viewBox="0 0 496 512"><path d="M336.5 160C322 70.7 287.8 8 248 8s-74 62.7-88.5 152h177zM152 256c0 22.2 1.2 43.5 3.3 64h185.3c2.1-20.5 3.3-41.8 3.3-64s-1.2-43.5-3.3-64H155.3c-2.1 20.5-3.3 41.8-3.3 64zm324.7-96c-28.6-67.9-86.5-120.4-158-141.6 24.4 33.8 41.2 84.7 50 141.6h108zM177.2 18.4C105.8 39.6 47.8 92.1 19.3 160h108c8.7-56.9 25.5-107.8 49.9-141.6zM487.4 192H372.7c2.1 21 3.3 42.5 3.3 64s-1.2 43-3.3 64h114.6c5.5-20.5 8.6-41.8 8.6-64s-3.1-43.5-8.5-64zM120 256c0-21.5 1.2-43 3.3-64H8.6C3.2 212.5 0 233.8 0 256s3.2 43.5 8.6 64h114.6c-2-21-3.2-42.5-3.2-64zm39.5 96c14.5 89.3 48.7 152 88.5 152s74-62.7 88.5-152h-177zm159.3 141.6c71.4-21.2 129.4-73.7 158-141.6h-108c-8.8 56.9-25.6 107.8-50 141.6zM19.3 352c28.6 67.9 86.5 120.4 158 141.6-24.4-33.8-41.2-84.7-50-141.6h-108z"/></symbol>
+  <symbol id="fa-external-link-alt" viewBox="0 0 512 512"><path d="M432,320H400a16,16,0,0,0-16,16V448H64V128H208a16,16,0,0,0,16-16V80a16,16,0,0,0-16-16H48A48,48,0,0,0,0,112V464a48,48,0,0,0,48,48H400a48,48,0,0,0,48-48V336A16,16,0,0,0,432,320ZM488,0h-128c-21.37,0-32.05,25.91-17,41l35.73,35.73L135,320.37a24,24,0,0,0,0,34L157.67,377a24,24,0,0,0,34,0L435.28,133.32,471,169c15,15,41,4.5,41-17V24A24,24,0,0,0,488,0Z"/></symbol>
+  <symbol id="fa-copy" viewBox="0 0 448 512"><path d="M433.941 65.941l-51.882-51.882A48 48 0 0 0 348.118 0H176c-26.51 0-48 21.49-48 48v48H48c-26.51 0-48 21.49-48 48v320c0 26.51 21.49 48 48 48h224c26.51 0 48-21.49 48-48v-48h80c26.51 0 48-21.49 48-48V99.882a48 48 0 0 0-14.059-33.941zM266 464H54a6 6 0 0 1-6-6V150a6 6 0 0 1 6-6h74v224c0 26.51 21.49 48 48 48h96v42a6 6 0 0 1-6 6zm128-96H182a6 6 0 0 1-6-6V54a6 6 0 0 1 6-6h106v88c0 13.255 10.745 24 24 24h88v202a6 6 0 0 1-6 6zm6-256h-64V48h9.632c1.591 0 3.117.632 4.243 1.757l48.368 48.368a6 6 0 0 1 1.757 4.243V112z"/></symbol>
+</svg>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">
+            READER: Dynamic LLM Provenance from <span class="nowrap">Query-Varying</span> Interactions
+          </h1>
+
+          <!-- Authors with the marks of the paper, then what the marks mean and
+               the affiliations. A venue line, once there is one, goes above
+               the authors: <div class="is-size-5 publication-authors">
+               <span class="author-block">Venue</span></div>. -->
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><a href="https://scholar.google.com/citations?user=aDiyRYcAAAAJ" target="_blank" rel="noopener">Jiaxu Liu</a><sup>1,2*</sup>,</span>
+            <span class="author-block"><a href="https://openreview.net/profile?id=~Sunnan_Mu1" target="_blank" rel="noopener">Sunnan Mu</a><sup>3*</sup>,</span>
+            <span class="author-block"><a href="https://scholar.google.com/citations?user=uU6xqk0AAAAJ" target="_blank" rel="noopener">Dong Huang</a><sup>2</sup>,</span>
+            <span class="author-block"><a href="https://scholar.google.com/citations?user=XaLPTa0AAAAJ" target="_blank" rel="noopener">Liuyin Wang</a><sup>4</sup>,</span>
+            <span class="author-block"><a href="https://scholar.google.com/citations?user=VU5ObUwAAAAJ" target="_blank" rel="noopener">Jing Shao</a><sup>1</sup>,</span>
+            <span class="author-block"><a href="https://scholar.google.com/citations?user=ydXHJHcAAAAJ" target="_blank" rel="noopener">Jie Zhang</a><sup>1&dagger;</sup></span>
+          </div>
+          <div class="is-size-6 publication-authors publication-marks">
+            <span class="author-block">(* equal contribution, &dagger; corresponding author)</span>
+          </div>
+          <div class="is-size-5 is-size-6-mobile publication-authors publication-affiliations">
+            <span class="author-block"><sup>1</sup>Shanghai Artificial Intelligence Laboratory</span>
+            <span class="author-block"><sup>2</sup>National University of Singapore</span>
+            <span class="author-block"><sup>3</sup>Xidian University</span>
+            <span class="author-block"><sup>4</sup>Independent Researcher</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- Paper link. -->
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2606.10794" target="_blank" rel="noopener"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><svg><use href="#ai-arxiv"/></svg></span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <!-- Code link. -->
+              <span class="link-block">
+                <a href="https://github.com/LeoJeshua/READER" target="_blank" rel="noopener"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><svg><use href="#fa-github"/></svg></span>
+                  <span>Code</span>
+                </a>
+              </span>
+              <!-- Dataset links: one button that opens a list of the datasets. A
+                   details element, so it opens without scripts as well. -->
+              <details class="link-menu">
+                <summary>
+                  <span class="button is-normal is-rounded is-dark">
+                    <span class="icon"><svg><use href="#fa-database"/></svg></span>
+                    <span>Dataset</span>
+                    <span class="link-menu-caret" aria-hidden="true"></span>
+                  </span>
+                </summary>
+                <ul class="dropdown-content">
+                  <li><a class="dropdown-item" href="https://huggingface.co/datasets/LeoJeshua/READER-Bench" target="_blank" rel="noopener">READER-Bench</a></li>
+                  <li><a class="dropdown-item" href="https://huggingface.co/datasets/LeoJeshua/READER-Bench-Shift" target="_blank" rel="noopener">READER-Bench-Shift</a></li>
+                  <li><a class="dropdown-item" href="https://huggingface.co/datasets/LeoJeshua/Bench-A-derived" target="_blank" rel="noopener">Bench-A-derived</a></li>
+                </ul>
+              </details>
+              <!-- Atlas link. -->
+              <span class="link-block">
+                <a href="https://leojeshua.github.io/READER-Atlas/" target="_blank" rel="noopener"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><svg><use href="#fa-globe"/></svg></span>
+                  <span>Atlas</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <img src="static/images/setup.svg?v=20261207b" width="840" height="196"
+           alt="Three provenance settings side by side: white-box provenance uses target weights, gradients or activations; static black-box provenance queries candidate APIs with a shared prompt set; dynamic black-box provenance attributes the replies of an unknown API to varying prompts.">
+      <h2 class="subtitle has-text-centered">
+        READER attributes the interactions an API already produces in use: after a fixed set of
+        candidate models is enrolled, prompts may vary freely and evidence accumulates across
+        responses.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Auditing the provenance of large language models (LLMs) is essential for verifying
+            service claims and detecting model substitution. Yet API services rarely expose the
+            internals required by white-box methods, while many black-box methods establish
+            comparability through shared diagnostic prompts. Auditing query-varying interactions
+            therefore requires comparable source evidence as observations accumulate. We formalize
+            this setting as <em>dynamic black-box LLM provenance</em> within a fixed set of
+            enrolled models.
+          </p>
+          <p>
+            To make these interactions comparable, we introduce READER, which uses a frozen proxy
+            LLM as a common measurement space and encodes the mean and coarse evolution of
+            activations along each response into spectral fingerprints. A linear probe trained
+            once at enrollment extracts source evidence that Bayesian accumulation combines across
+            observations. On Agent500, our benchmark containing 50,000 responses from 100 models
+            to 500 heterogeneous agent prompts, READER reaches 50.4% attribution accuracy from one
+            response and 96.2% from 100 on unseen prompts, exceeding fine-tuned DeBERTa and
+            LLM-DNA with frozen sentence encoders at the respective budgets.
+          </p>
+          <p>
+            Experiments across proxy families further demonstrate strong cumulative attribution,
+            while static analyses reveal model relationships in the same spectral representation.
+            READER thus turns ordinary interactions into cumulative evidence for provenance
+            auditing.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Abstract. -->
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Method. -->
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Method</h2>
+        <figure class="paper-crop">
+          <img src="static/images/figure-pipeline.svg?v=20261207b" width="960" height="418" loading="lazy"
+               alt="Figure 2 of the paper: the READER pipeline. Prompts p1 to pK go to an unknown target API, which returns responses x1 to xK. A frozen proxy LLM reads each interaction; a DCT-II turns its response states into a fingerprint u; a probe gives a per-response distribution over candidate models; averaging the log posteriors over K responses gives the attribution score. Caption: READER pipeline. A frozen proxy maps each interaction to a DC–AC trajectory fingerprint. One probe trained during enrollment reads source evidence from each response and accumulates it over any query budget.">
+        </figure>
+        <!-- The two stages of the figure, side by side. -->
+        <div class="columns is-variable is-6 stages">
+          <div class="column content has-text-justified">
+            <h3 class="title is-5">Stage 1: Spectral Trajectory Encoding</h3>
+            <p>
+              READER retains the frozen proxy states aligned with response tokens and applies a
+              length-normalized discrete cosine transform (DCT). The direct current (DC)
+              coordinate captures mean activation across the response. The first alternating
+              current (AC) coordinate captures its coarsest variation along the response. Together
+              they form a trajectory fingerprint for source identity and model relationships.
+            </p>
+          </div>
+          <div class="column content has-text-justified">
+            <h3 class="title is-5">Stage 2: Bayesian Evidence Accumulation</h3>
+            <p>
+              A linear probe converts one fingerprint into source evidence. Bayesian Evidence
+              Accumulation then combines log posteriors across observations, allowing one probe
+              trained during enrollment to serve every inference budget.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--/ Method. -->
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Results. -->
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Results</h2>
+
+        <!-- One result at a time. The row of tabs is shown by the script; without
+             it the three results follow one another under their titles. -->
+        <div class="switch" data-switch>
+        <div class="switch-tabs" role="tablist" aria-label="Results" hidden>
+          <button type="button" role="tab" id="tab-dynamic" aria-controls="panel-dynamic"
+                  aria-selected="true">Dynamic 100-way attribution</button>
+          <button type="button" role="tab" id="tab-transfer" aria-controls="panel-transfer"
+                  aria-selected="false">Length and domain shifts</button>
+          <button type="button" role="tab" id="tab-static" aria-controls="panel-static"
+                  aria-selected="false">Static relationship auditing</button>
+        </div>
+
+        <div class="switch-panel" role="tabpanel" id="panel-dynamic" aria-labelledby="tab-dynamic">
+        <h3 class="title is-4 switch-title">Dynamic 100-way attribution</h3>
+        <div class="content has-text-justified result-text">
+          <p>
+            From a single response, READER with Qwen reaches 50.4% accuracy, a gain of 17.4 points
+            over fine-tuned DeBERTa and more than twice LLMmap. This result generalizes across
+            readers, with all four READER variants exceeding 45%.
+          </p>
+          <p>
+            Accumulation then resolves sources that remain ambiguous from one response. At
+            <i>K</i> = 100, READER with Qwen reaches 96.2%, exceeding LLM-DNA with frozen sentence
+            encoders by at least 17.2 points. Every proxy reaches at least 94.8% mean accuracy.
+          </p>
+        </div>
+        <figure class="paper-crop">
+          <img src="static/images/table-agent500.svg?v=20261207b" width="960" height="335" loading="lazy"
+               alt="Table 1 of the paper, Agent500 100-way attribution, mean and standard deviation over five prompt-grouped folds. Accuracy from one response and from 100 responses: Random 0.010 and 0.010; LLMmap 0.212 and 0.522; DNA with MPNet 0.119 and 0.706; DNA with BGE 0.191 and 0.790; DNA with Qwen-Emb. 0.185 and 0.786; fine-tuned DeBERTa 0.330 and 0.568; READER with Llama 0.456 and 0.948; READER with Gemma 0.460 and 0.958; READER with Ministral 0.483 and 0.952; READER with Qwen 0.504 and 0.962. Macro-F1 follows the same order.">
+        </figure>
+        <figure class="paper-crop">
+          <img src="static/images/figure-accuracy.svg?v=20261207b" width="960" height="294" loading="lazy"
+               alt="Figure 3 of the paper: accuracy on Agent500 as the number of responses K grows from 1 to 100, one panel per proxy (Llama-3.1-8B-Instruct, Gemma-4-12B-it, Ministral-3-8B-Instruct-2512, Qwen3.5-9B). READER rises from about 46 to 50 percent at K = 1 to about 95 percent at K = 100 and stays above LLMmap, the three LLM-DNA encoders and fine-tuned DeBERTa at every budget. Caption: Accuracy across query budgets on Agent500. Each panel uses a distinct frozen proxy. One READER probe trained on individual responses is reused for every K. Curves are means under the prompt-grouped protocol, with LLMmap and LLM-DNA adapted from their fixed-panel settings.">
+        </figure>
+        </div>
+
+        <div class="switch-panel" role="tabpanel" id="panel-transfer" aria-labelledby="tab-transfer">
+        <h3 class="title is-4 switch-title">Transfer under length and domain shifts</h3>
+        <div class="content has-text-justified result-text">
+          <p>
+            We freeze each method's Agent500 estimator, including preprocessing and learned
+            parameters, and vary only the evaluation responses. READER achieves the highest
+            accuracy in all three conditions and the highest macro-F1 at 64 tokens and on Math100.
+          </p>
+          <p>
+            At 64 tokens, all four proxies exceed fine-tuned DeBERTa on both metrics, with Qwen
+            reaching 50.5% accuracy versus 27.8%. At 32 tokens, DeBERTa attains the highest
+            macro-F1. On Math100, READER with Qwen reaches 33.0% accuracy versus DeBERTa's 23.2%,
+            with greater variation across proxy readers.
+          </p>
+        </div>
+        <figure class="paper-crop">
+          <img src="static/images/table-transfer.svg?v=20261207b" width="960" height="406"
+               alt="Table 2 of the paper, transfer without retraining at K = 100. Accuracy with responses truncated to 32 tokens, to 64 tokens, and on Math100: Random 0.010, 0.010, 0.010; LLMmap 0.058, 0.144, 0.128; DNA with MPNet 0.034, 0.026, 0.046; DNA with BGE 0.026, 0.038, 0.102; DNA with Qwen-Emb. 0.014, 0.020, 0.142; fine-tuned DeBERTa 0.158, 0.278, 0.232; READER with Llama 0.185, 0.407, 0.262; READER with Gemma 0.170, 0.429, 0.204; READER with Ministral 0.138, 0.368, 0.282; READER with Qwen 0.159, 0.505, 0.330. Macro-F1 is reported next to each accuracy.">
+        </figure>
+        </div>
+
+        <div class="switch-panel" role="tabpanel" id="panel-static" aria-labelledby="tab-static">
+        <h3 class="title is-4 switch-title">Static relationship auditing</h3>
+        <div class="content has-text-justified result-text">
+          <p>
+            Having evaluated source attribution, we next ask whether the same spectral coordinates
+            preserve relationships among sources. We use the
+            <a href="https://huggingface.co/datasets/LeoJeshua/Bench-A-derived" target="_blank" rel="noopener">balanced task
+            derived from Bench-A</a>. For each pair, we compute prompt-aligned cosine similarity in
+            the DC and first AC blocks, average both scores over prompts, and fit a linear SVM on
+            the resulting two-dimensional feature. This static readout is trained solely from the
+            derived pair labels.
+          </p>
+          <p>
+            READER with Llama obtains the highest accuracy (78.1%), F1 (73.1%), and AUC (82.8%).
+            PhyloLM retains the highest precision. Together, these results show that the spectral
+            coordinates used for source attribution also support relationship classification
+            through a linear readout.
+          </p>
+        </div>
+        <figure class="paper-crop">
+          <img src="static/images/table-static.svg?v=20261207b" width="960" height="314"
+               alt="Table 3 of the paper, static relationship classification under pair holdout, mean and standard deviation over 20 stratified splits of 116 balanced model pairs from Bench-A. Accuracy, precision, recall, F1 and AUC: MPT 0.742, 0.943, 0.521, 0.660, 0.746; PhyloLM 0.758, 0.944, 0.554, 0.690, 0.793; DNA with MPNet 0.621, 0.650, 0.554, 0.589, 0.675; DNA with BGE 0.631, 0.629, 0.646, 0.631, 0.722; DNA with Qwen-Emb. 0.704, 0.835, 0.554, 0.650, 0.723; READER with Llama 0.781, 0.928, 0.617, 0.731, 0.828; READER with Gemma 0.694, 0.730, 0.629, 0.668, 0.768; READER with Ministral 0.754, 0.906, 0.575, 0.693, 0.811; READER with Qwen 0.767, 0.907, 0.600, 0.714, 0.809.">
+        </figure>
+        </div>
+        </div>
+
+        <p class="page-note">
+          All numbers on this page are those of the paper. The data are released as
+          <a class="nowrap" href="https://huggingface.co/datasets/LeoJeshua/READER-Bench" target="_blank" rel="noopener">READER-Bench</a>
+          (dynamic black-box provenance) and
+          <a class="nowrap" href="https://huggingface.co/datasets/LeoJeshua/Bench-A-derived" target="_blank" rel="noopener">Bench-A-derived</a>
+          (static black-box provenance). The release re-collects the responses of some sources, so
+          numbers reproduced from it differ slightly.
+        </p>
+      </div>
+    </div>
+    <!--/ Results. -->
+  </div>
+</section>
+
+<section class="section" id="atlas">
+  <div class="container is-max-desktop">
+    <!-- Atlas. -->
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Model Provenance Atlas</h2>
+        <div class="content has-text-justified">
+          <p>
+            The same DC–AC fingerprints that identify a source also place models in a shared
+            space. The Atlas is an interactive 3D map of these signatures for 165 models across
+            Agent500 and Math100, readable through eight READER proxies and three LLM-DNA
+            encoders. We interpret proximity only as behavioral similarity on these prompts.
+            Establishing model ancestry or shared training history requires independent evidence.
+          </p>
+        </div>
+
+        <div class="atlas-frame" id="atlas-frame"
+             data-src="https://leojeshua.github.io/READER-Atlas/?version=20260730&amp;method=reader-qwen35-9b">
+          <img src="static/images/atlas-preview.png?v=20261207b" width="1920" height="1200" loading="lazy"
+               alt="Preview of the Model Provenance Atlas: 165 models drawn as points coloured by organization, with shaded regions around dense groups such as Qwen, GPT, Claude, Llama and GLM.">
+          <div class="atlas-overlay">
+            <button type="button" class="button is-dark is-rounded is-medium" id="atlas-launch">
+              <span class="icon"><svg><use href="#fa-globe"/></svg></span>
+              <span>Open the interactive Atlas</span>
+            </button>
+          </div>
+        </div>
+        <div class="atlas-actions">
+          <button type="button" class="button is-small is-rounded" id="atlas-close" hidden>
+            Close the Atlas
+          </button>
+          <a class="button is-small is-rounded"
+             href="https://leojeshua.github.io/READER-Atlas/?version=20260730&amp;method=reader-qwen35-9b"
+             target="_blank" rel="noopener">
+            <span>Open in a new tab</span>
+            <span class="icon is-small"><svg><use href="#fa-external-link-alt"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <!--/ Atlas. -->
+  </div>
+</section>
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <div class="bibtex-block">
+      <button type="button" class="button is-small copy-button" id="copy-bibtex"
+              aria-label="Copy the BibTeX entry">
+        <span class="icon is-small"><svg><use href="#fa-copy"/></svg></span>
+        <span id="copy-bibtex-label">Copy</span>
+      </button>
+      <pre><code id="bibtex">@misc{liu2026reader,
+  title         = {READER: Dynamic LLM Provenance from Query-Varying Interactions},
+  author        = {Liu, Jiaxu and Mu, Sunnan and Huang, Dong and Wang, Liuyin and Shao, Jing and Zhang, Jie},
+  year          = {2026},
+  eprint        = {2606.10794},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  doi           = {10.48550/arXiv.2606.10794}
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <a class="icon-link" href="https://arxiv.org/abs/2606.10794" target="_blank" rel="noopener" aria-label="Paper">
+        <svg><use href="#ai-arxiv"/></svg>
+      </a>
+      <a class="icon-link" href="https://github.com/LeoJeshua/READER" target="_blank" rel="noopener" aria-label="Code">
+        <svg><use href="#fa-github"/></svg>
+      </a>
+      <a class="icon-link" href="https://huggingface.co/datasets/LeoJeshua/READER-Bench" target="_blank" rel="noopener"
+         aria-label="READER-Bench dataset" title="READER-Bench dataset">
+        <svg><use href="#fa-database"/></svg>
+      </a>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This website is licensed under a <a
+                                                href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+          <p>
+            It borrows the <a href="https://github.com/nerfies/nerfies.github.io" target="_blank" rel="noopener">source code</a>
+            of the <a href="https://nerfies.github.io" target="_blank" rel="noopener">Nerfies</a> project page.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+name: release-audit
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      # The datasets are gated on the Hugging Face Hub. With a repository
+      # secret HF_TOKEN that has access to them, the job mirrors and validates
+      # them; without it only the code is checked.
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+      - name: Install
+        run: python -m pip install -e ".[plots,dev,benchmarks]"
+      - name: Lint
+        run: ruff check src tests tools workflows benchmarks
+      - name: Unit and regression tests
+        run: pytest
+      - name: Mirror the benchmarks from the Hugging Face Hub
+        if: env.HF_TOKEN != ''
+        run: provenance data download
+      - name: Validate public data and release boundary
+        if: env.HF_TOKEN != ''
+        run: PYTHONPATH=src python tools/validate_release.py --full-data
+      - name: Validate release boundary
+        if: env.HF_TOKEN == ''
+        run: PYTHONPATH=src python tools/validate_release.py --boundary-only

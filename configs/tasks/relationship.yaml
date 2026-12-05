@@ -1,0 +1,9 @@
+schema_version: 1
+task:
+  type: relationship_binary
+  mode: static
+evaluation:
+  split_protocol: pair_disjoint
+  svm_c: 1.0
+device: cpu
+output_root: private/outputs

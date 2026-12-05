@@ -1,0 +1,6 @@
+extends:
+- ../../datasets/bench-a.yaml
+- ../../tasks/relationship.yaml
+name: mpt
+method: mpt
+input_form: r

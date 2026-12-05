@@ -1,0 +1,11 @@
+name: deberta_v3_large
+method: deberta
+method_options:
+  model_name_or_path: microsoft/deberta-v3-large
+  train_batch_size: 16
+  eval_batch_size: 64
+  max_length: 256
+  epochs: 2
+  learning_rate: 6.0e-06
+  weight_decay: 0.01
+  warmup_ratio: 0.06

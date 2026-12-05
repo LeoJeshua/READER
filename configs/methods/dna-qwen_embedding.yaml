@@ -1,0 +1,6 @@
+name: qwen_embedding
+method: dna_dynamic
+method_options:
+  model_name_or_path: Qwen/Qwen3-Embedding-8B
+  batch_size: 4
+  normalize: false

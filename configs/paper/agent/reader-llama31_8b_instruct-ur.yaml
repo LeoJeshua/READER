@@ -1,0 +1,5 @@
+extends:
+- ../../datasets/agent.yaml
+- ../../tasks/closed-set.yaml
+- ../../methods/reader-llama31_8b_instruct.yaml
+input_form: ur

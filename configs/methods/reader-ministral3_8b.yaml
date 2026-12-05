@@ -1,0 +1,9 @@
+extends:
+- reader.yaml
+name: ministral3_8b
+method_options:
+  model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512
+  layer:
+    ur: 17
+    r: 3
+  batch_size: 128
